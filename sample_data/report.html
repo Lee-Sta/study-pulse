@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyPulse · 学习脉搏报告</title>
+<style>
+:root{--paper:#f3f7f1;--paper2:#eaf1e9;--ink:#11251a;--muted:#4e6557;--forest:#0b3a25;--mint:#2f9e6b;--mint2:#dcefe2;--line:#cbd9cd;--orange:#aa4f1c;--white:#fbfdf9}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 70px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
+.brand{font:900 34px/1.05 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:-.04em;color:var(--forest);margin:0}
+.kicker{font:12px/1.4 "Cascadia Code",Consolas,monospace;letter-spacing:.08em;color:var(--orange);margin:0 0 8px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:42em} .stamp{font:12px/1.5 "Cascadia Code",Consolas,monospace;color:var(--muted);text-align:right;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.card{background:var(--white);border:1px solid var(--line);padding:16px 16px 14px;min-height:108px}
+.stat{display:block;font:800 36px/1 "Cascadia Code",Consolas,monospace;color:var(--forest);margin:6px 0 4px}
+.card small{font:12px/1.5 "Microsoft YaHei",system-ui,sans-serif;color:var(--muted)}
+section{margin:30px 0} h2{font-size:21px;line-height:1.2;margin:0 0 14px;color:var(--forest);letter-spacing:-.02em}
+.panel{background:var(--white);border:1px solid var(--line);padding:20px}
+.bars{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:minmax(92px,150px) 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.bar-label{color:var(--muted);overflow-wrap:anywhere} .bar-track{height:10px;background:var(--mint2);display:block} .bar-fill{display:block;height:100%;background:var(--mint)}
+.bar-value{font:12px/1 "Cascadia Code",Consolas,monospace;text-align:right;color:var(--forest)}
+table{width:100%;border-collapse:collapse;font-size:13px} th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap} td{border-bottom:1px solid var(--paper2);padding:9px 6px;vertical-align:top} .tag{display:inline-block;background:var(--mint2);color:var(--forest);padding:1px 7px;font-size:12px;white-space:nowrap}
+.muted{color:var(--muted)} .note{font-size:12px;color:var(--muted);line-height:1.6} ul{margin:8px 0 0;padding-left:20px;color:var(--muted)} li{margin:4px 0}
+.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:34px;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{display:block}.stamp{text-align:left;margin-top:10px}.bar-row{grid-template-columns:110px 1fr 50px}}
+@media print{body{background:#fff}.panel,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><p class="kicker">STUDY PULSE / LOCAL REPORT</p><h1 class="brand">学习脉搏</h1>
+    <p class="sub">从错题、复习队列和计时里，看到下一步。数据只来自本地，不上传。</p></div>
+    <div class="stamp">generated 2026-12-18<br>source: local files</div>
+  </header>
+  <div class="grid">
+    <div class="card"><small>错题记录</small><span class="stat">6</span><small>条</small></div>
+    <div class="card"><small>复习队列</small><span class="stat">6</span><small>条</small></div>
+    <div class="card"><small>有未测节点</small><span class="stat">6</span><small>条</small></div>
+    <div class="card"><small>已统计计时</small><span class="stat">5.0</span><small>小时</small></div>
+  </div>
+  <section><h2>错因分布</h2><div class="panel"><p class="note">按错题本里固定七类统计；只呈现你记录过的内容。</p><div class="bars"><div class="bar-row"><span class="bar-label">条件遗漏</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">3</span></div><div class="bar-row"><span class="bar-label">方法选择错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">概念错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">计算错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div></div></div></section>
+  <section><h2>接下来先做哪一件事</h2><div class="panel"><ul><li>最多的错因是「条件遗漏」，共 3 条；下次复盘先看这一类。</li><li>复习队列里有 6 条已过未测，今天只抽 3–5 条，先回忆再核对。</li><li>计时记录里投入最多的是「高数」：3.7 小时；看看这是主动做题还是只是在看。</li></ul><p class="note">这里只用规则提示，不是机器学习预测，也不替你做决定。</p></div></section>
+  <section><h2>最近错题</h2><div class="panel"><table><thead><tr><th>日期</th><th>知识点</th><th>错因</th><th>状态</th></tr></thead><tbody><tr><td>2026-12-15</td><td>面积上下限</td><td><span class='tag'>计算错误</span></td><td>未消化</td></tr><tr><td>2026-12-14</td><td>极限四则运算</td><td><span class='tag'>条件遗漏</span></td><td>待复盘</td></tr><tr><td>2026-12-13</td><td>定积分换元</td><td><span class='tag'>条件遗漏</span></td><td>待复盘</td></tr><tr><td>2026-12-12</td><td>凑微分</td><td><span class='tag'>概念错误</span></td><td>未消化</td></tr><tr><td>2026-12-11</td><td>分部积分选 u</td><td><span class='tag'>方法选择错误</span></td><td>待复盘</td></tr></tbody></table></div></section>
+  <section><h2>复习队列（前 8 条）</h2><div class="panel"><table><thead><tr><th>知识点</th><th>首次学习</th><th>状态</th><th>队列状态</th></tr></thead><tbody><tr><td>等价无穷小代换</td><td>2026-12-10</td><td>逾期</td><td>进行中</td></tr><tr><td>分部积分选 u</td><td>2026-12-11</td><td>逾期</td><td>进行中</td></tr><tr><td>凑微分</td><td>2026-12-12</td><td>逾期</td><td>进行中</td></tr><tr><td>定积分换元</td><td>2026-12-13</td><td>逾期</td><td>新入队</td></tr><tr><td>极限四则运算</td><td>2026-12-14</td><td>逾期</td><td>新入队</td></tr><tr><td>面积上下限</td><td>2026-12-15</td><td>逾期</td><td>新入队</td></tr></tbody></table><p class="note">逾期 6 条；有未勾选 D+ 节点 6 条。</p></div></section>
+  <section><h2>学习时长</h2><div class="panel"><div class="bars"><div class="bar-row"><span class="bar-label">12-15</span><span class="bar-track"><span class="bar-fill" style="width:35.7%"></span></span><span class="bar-value">50 分钟</span></div><div class="bar-row"><span class="bar-label">12-16</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">140 分钟</span></div><div class="bar-row"><span class="bar-label">12-17</span><span class="bar-track"><span class="bar-fill" style="width:78.6%"></span></span><span class="bar-value">110 分钟</span></div></div><p class="note">只统计已有 t0/t1 的计时段，未结束的计时不计入。</p></div></section>
+  <div class="footer">StudyPulse v0.1 · 本地生成 · 无外部依赖 · 输入文件：03-错题本.md / 04-复习队列.md / 15-学习计时.json</div>
+</div>
+</body>
+</html>
