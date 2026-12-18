@@ -1,0 +1,5 @@
+# 本地真实报告与缓存，不提交
+/report.html
+__pycache__/
+*.pyc
+.env
