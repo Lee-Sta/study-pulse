@@ -24,7 +24,15 @@ section{margin:30px 0} h2{font-size:21px;line-height:1.2;margin:0 0 14px;color:v
 .bar-value{font:12px/1 "Cascadia Code",Consolas,monospace;text-align:right;color:var(--forest)}
 table{width:100%;border-collapse:collapse;font-size:13px} th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap} td{border-bottom:1px solid var(--paper2);padding:9px 6px;vertical-align:top} .tag{display:inline-block;background:var(--mint2);color:var(--forest);padding:1px 7px;font-size:12px;white-space:nowrap}
 .muted{color:var(--muted)} .note{font-size:12px;color:var(--muted);line-height:1.6} ul{margin:8px 0 0;padding-left:20px;color:var(--muted)} li{margin:4px 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px} .pill{font:11px/1 "Cascadia Code",Consolas,monospace;color:var(--forest);background:var(--mint2);padding:5px 7px;border:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.suggestion{background:var(--white);border:1px solid var(--line);padding:16px 16px 14px} .suggestion + .suggestion{margin-top:12px}
+.rule{font:11px/1.3 "Cascadia Code",Consolas,monospace;color:var(--orange);letter-spacing:.04em;margin:0 0 6px}
+.suggestion h3{font-size:16px;line-height:1.45;margin:0 0 8px;color:var(--forest)} .suggestion p{margin:4px 0;font-size:13px;color:var(--ink)} .suggestion strong{color:var(--forest)}
+.suggestion .action{border-top:1px solid var(--paper2);padding-top:8px;margin-top:9px;color:var(--muted)}
+.num{text-align:right;font:12px/1.4 "Cascadia Code",Consolas,monospace;color:var(--forest)}
 .footer{border-top:1px solid var(--line);padding-top:14px;margin-top:34px;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.trust-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{display:block}.stamp{text-align:left;margin-top:10px}.bar-row{grid-template-columns:110px 1fr 50px}}
 @media print{body{background:#fff}.panel,.card{break-inside:avoid}}
 </style>
@@ -32,8 +40,9 @@ table{width:100%;border-collapse:collapse;font-size:13px} th{text-align:left;col
 <body>
 <div class="wrap">
   <header class="top">
-    <div><p class="kicker">STUDY PULSE / LOCAL REPORT</p><h1 class="brand">学习脉搏</h1>
-    <p class="sub">从错题、复习队列和计时里，看到下一步。数据只来自本地，不上传。</p></div>
+    <div><p class="kicker">STUDY PULSE / LOCAL REPORT / v0.2.0</p><h1 class="brand">学习脉搏</h1>
+    <p class="sub">从错题、复习队列和计时里，看到下一步，也看到依据。</p>
+    <div class="badges"><span class="pill">本地读取</span><span class="pill">不上传</span><span class="pill">规则可检查</span><span class="pill">不贴标签</span></div></div>
     <div class="stamp">generated 2026-12-18<br>source: local files</div>
   </header>
   <div class="grid">
@@ -42,12 +51,26 @@ table{width:100%;border-collapse:collapse;font-size:13px} th{text-align:left;col
     <div class="card"><small>有未测节点</small><span class="stat">6</span><small>条</small></div>
     <div class="card"><small>已统计计时</small><span class="stat">5.0</span><small>小时</small></div>
   </div>
-  <section><h2>错因分布</h2><div class="panel"><p class="note">按错题本里固定七类统计；只呈现你记录过的内容。</p><div class="bars"><div class="bar-row"><span class="bar-label">条件遗漏</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">3</span></div><div class="bar-row"><span class="bar-label">方法选择错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">概念错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">计算错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div></div></div></section>
-  <section><h2>接下来先做哪一件事</h2><div class="panel"><ul><li>最多的错因是「条件遗漏」，共 3 条；下次复盘先看这一类。</li><li>复习队列里有 6 条已过未测，今天只抽 3–5 条，先回忆再核对。</li><li>计时记录里投入最多的是「高数」：3.7 小时；看看这是主动做题还是只是在看。</li></ul><p class="note">这里只用规则提示，不是机器学习预测，也不替你做决定。</p></div></section>
+  <section><h2>数据说明：只读本地三个文件</h2><div class="panel">
+    <table><thead><tr><th>文件</th><th>读取的字段</th><th>用来做什么</th><th>条 / 段</th><th>状态</th></tr></thead><tbody><tr><td><code>03-错题本.md</code></td><td>日期 / 知识点 / 错误类型 / 状态</td><td>错因分布、最近 5 条</td><td class='num'>6</td><td>已读取</td></tr><tr><td><code>04-复习队列.md</code></td><td>知识点 / 首次学习 / D+ 勾选 / 状态</td><td>复习队列、到期条目</td><td class='num'>6</td><td>已读取</td></tr><tr><td><code>15-学习计时.json</code></td><td>t0 / t1 / tag</td><td>按日期与科目汇总时长</td><td class='num'>6</td><td>已读取</td></tr></tbody></table>
+    <p class="note">只读取 <code>--root</code> 指定的本地目录；没有账号、没有网络请求、没有遥测。源文件不会被修改。报告只展示汇总与必要标签；“我的答案 / 正确答案 / 修正方法”不进入报告。删除输出文件即可删除这份报告。</p>
+  </div></section>
+  
+  <section><h2>错因分布（n=6）</h2><div class="panel"><p class="note">按错题本里固定七类统计；只呈现你记录过的内容。样本少于 3 条时，不生成“最多错因”的结论。</p><div class="bars"><div class="bar-row"><span class="bar-label">条件遗漏</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">3</span></div><div class="bar-row"><span class="bar-label">方法选择错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">概念错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">计算错误</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-value">1</span></div></div></div></section>
+  <section><h2>接下来先做哪一件事</h2><div class="panel">
+    <article class="suggestion"><p class="rule">规则 R1 错因分布</p><h3>这 6 条记录的错因里，出现最多的是「条件遗漏」（3 条，50%）。</h3><p><strong>依据</strong> 错题本可解析 6 行；按第 6 列错误类型计数：条件遗漏 3 条 / 方法选择错误 1 条 / 概念错误 1 条 / 计算错误 1 条。</p><p><strong>边界</strong> 只描述这份记录，不代表你“总是”这样；第 6 列是当时自填的标签，可能随理解变化。</p><p class="action"><strong>下一步</strong> 下次复盘先回看这一类；如果你认为标签不对，先在错题本里改标签，再重跑报告。</p></article><article class="suggestion"><p class="rule">规则 R2 复习到期</p><h3>复习队列里有 6 条已过最近 D+ 日期。</h3><p><strong>依据</strong> 复习队列可解析 6 条；把最近一个未勾选的 D+ 日期与 2026-12-18 比较。</p><p><strong>边界</strong> 逾期只表示“按当前记录该抽测了”，不等于你忘了；也不预测下次对错。</p><p class="action"><strong>下一步</strong> 今天只抽 3–5 条，先回忆再核对。</p></article><article class="suggestion"><p class="rule">规则 R3 时间分配</p><h3>计时记录里投入最多的是「高数」：3.7 小时（73%）。</h3><p><strong>依据</strong> 学习计时文件中有 6 段、共 5.0 小时；只汇总已结束的 t0/t1，按 tag 分组。</p><p><strong>边界</strong> 投入时间不等于掌握程度；没有计时的学习不会出现在这里。</p><p class="action"><strong>下一步</strong> 下次对比：这段时间是在做题、看讲解还是整理？一次只改一个环节。</p></article>
+    <p class="note">这里只用可检查的规则，不是机器学习预测，也不替你做决定。每条建议都写了依据和边界。</p>
+  </div></section>
+  <section><h2>这份报告不做什么</h2><div class="panel"><ul>
+    <li>不预测考试分数，不判断智力、态度或人格。</li>
+    <li>不和其他学生比较，不做排名。</li>
+    <li>错题少于 3 条时只展示记录，不生成“最多错因”结论；单条记录也不构成结论。</li>
+    <li>不把“计时长”等同于“掌握好”。</li>
+  </ul></div></section>
   <section><h2>最近错题</h2><div class="panel"><table><thead><tr><th>日期</th><th>知识点</th><th>错因</th><th>状态</th></tr></thead><tbody><tr><td>2026-12-15</td><td>面积上下限</td><td><span class='tag'>计算错误</span></td><td>未消化</td></tr><tr><td>2026-12-14</td><td>极限四则运算</td><td><span class='tag'>条件遗漏</span></td><td>待复盘</td></tr><tr><td>2026-12-13</td><td>定积分换元</td><td><span class='tag'>条件遗漏</span></td><td>待复盘</td></tr><tr><td>2026-12-12</td><td>凑微分</td><td><span class='tag'>概念错误</span></td><td>未消化</td></tr><tr><td>2026-12-11</td><td>分部积分选 u</td><td><span class='tag'>方法选择错误</span></td><td>待复盘</td></tr></tbody></table></div></section>
   <section><h2>复习队列（前 8 条）</h2><div class="panel"><table><thead><tr><th>知识点</th><th>首次学习</th><th>状态</th><th>队列状态</th></tr></thead><tbody><tr><td>等价无穷小代换</td><td>2026-12-10</td><td>逾期</td><td>进行中</td></tr><tr><td>分部积分选 u</td><td>2026-12-11</td><td>逾期</td><td>进行中</td></tr><tr><td>凑微分</td><td>2026-12-12</td><td>逾期</td><td>进行中</td></tr><tr><td>定积分换元</td><td>2026-12-13</td><td>逾期</td><td>新入队</td></tr><tr><td>极限四则运算</td><td>2026-12-14</td><td>逾期</td><td>新入队</td></tr><tr><td>面积上下限</td><td>2026-12-15</td><td>逾期</td><td>新入队</td></tr></tbody></table><p class="note">逾期 6 条；有未勾选 D+ 节点 6 条。</p></div></section>
   <section><h2>学习时长</h2><div class="panel"><div class="bars"><div class="bar-row"><span class="bar-label">12-15</span><span class="bar-track"><span class="bar-fill" style="width:35.7%"></span></span><span class="bar-value">50 分钟</span></div><div class="bar-row"><span class="bar-label">12-16</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">140 分钟</span></div><div class="bar-row"><span class="bar-label">12-17</span><span class="bar-track"><span class="bar-fill" style="width:78.6%"></span></span><span class="bar-value">110 分钟</span></div></div><p class="note">只统计已有 t0/t1 的计时段，未结束的计时不计入。</p></div></section>
-  <div class="footer">StudyPulse v0.1 · 本地生成 · 无外部依赖 · 输入文件：03-错题本.md / 04-复习队列.md / 15-学习计时.json</div>
+  <div class="footer">StudyPulse v0.2.0 · 本地生成 · 无外部依赖 · 规则可检查 · 输入文件：03-错题本.md / 04-复习队列.md / 15-学习计时.json</div>
 </div>
 </body>
 </html>
